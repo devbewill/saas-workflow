@@ -208,15 +208,15 @@ export default function ProjectDetailPage() {
                             className={cn(
                               "relative flex h-3 w-3 shrink-0 items-center justify-center rounded-full z-10 transition-all mt-1.5",
                               status === "completed" &&
-                                "bg-primary border-2 border-primary",
+                                "bg-alert-success border-2 border-alert-success",
                               status === "current" &&
-                                "border-2 border-orange-400 bg-white shadow-[0_0_0_3px_rgba(251,146,60,0.2)]",
+                                "border-2 border-brand-gold bg-white shadow-[0_0_0_3px_rgba(212,175,55,0.2)]",
                               status === "future" &&
                                 "border-2 border-border bg-white",
                             )}
                           >
                             {status === "current" && (
-                              <div className="h-1.5 w-1.5 rounded-full bg-orange-400" />
+                              <div className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
                             )}
                           </div>
                           {/* Connector line */}
@@ -237,7 +237,7 @@ export default function ProjectDetailPage() {
                             className={cn(
                               "text-sm leading-tight",
                               status === "current" &&
-                                "font-semibold text-orange-500",
+                                "font-semibold text-brand-gold",
                               status !== "current" &&
                                 "font-normal text-foreground",
                             )}
@@ -248,8 +248,8 @@ export default function ProjectDetailPage() {
                             {step.owner}
                           </p>
                           {status === "current" && (
-                            <span className="inline-flex items-center gap-1 mt-1.5 text-[10px] font-semibold text-orange-500 uppercase tracking-wider">
-                              <span className="h-1.5 w-1.5 rounded-full bg-orange-400 animate-pulse" />
+                            <span className="inline-flex items-center gap-1 mt-1.5 text-[10px] font-semibold text-brand-gold uppercase tracking-wider">
+                              <span className="h-1.5 w-1.5 rounded-full bg-brand-gold animate-pulse" />
                               In corso
                             </span>
                           )}
