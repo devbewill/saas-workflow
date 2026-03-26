@@ -25,8 +25,8 @@ export default function AdminWalletView() {
 
     return (
         <div className="container max-w-7xl mx-auto py-8">
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold tracking-tight text-slate-900">Wallet Amministrazione</h1>
+            <div className="mb-6">
+                <h1 className="text-3xl font-bold tracking-tight text-foreground">Wallet Amministrazione</h1>
                 <p className="text-muted-foreground">Panoramica globale fondi e movimenti</p>
             </div>
 

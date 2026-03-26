@@ -14,14 +14,14 @@ export default function WalletDashboardView({ balance, lastUpdate, invoices, tra
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
             {/* Wallet Main Card */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <Card className="md:col-span-2 border-none shadow-xl shadow-blue-500/10 bg-gradient-to-br from-blue-600 to-blue-800 text-white overflow-hidden relative">
+                <Card className="md:col-span-2 border-none rounded-xl shadow-card bg-gradient-to-br from-primary to-primary/80 text-white overflow-hidden relative">
                     <div className="absolute top-0 right-0 p-32 bg-white/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none" />
                     <div className="absolute bottom-0 left-0 p-24 bg-black/10 rounded-full blur-2xl -ml-10 -mb-10 pointer-events-none" />
 
-                    <CardContent className="p-8 relative z-10 flex flex-col justify-between h-full min-h-[200px]">
+                    <CardContent className="p-6 relative z-10 flex flex-col justify-between h-full min-h-[200px]">
                         <div className="flex justify-between items-start">
                             <div>
-                                <p className="text-blue-100 font-medium mb-1">Saldo Disponibile</p>
+                                <p className="text-white/80 font-medium mb-1">Saldo Disponibile</p>
                                 <h2 className="text-4xl font-black tracking-tight">{formatCurrency(balance)}</h2>
                             </div>
                             <div className="p-3 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
@@ -32,19 +32,19 @@ export default function WalletDashboardView({ balance, lastUpdate, invoices, tra
                         <div className="flex items-end justify-between mt-8">
                             <div>
                                 <div className="flex items-center gap-2 mb-2">
-                                    <Badge variant="outline" className="border-white/30 text-blue-50 bg-white/10 hover:bg-white/20">
+                                    <Badge variant="outline" className="border-white/30 text-white bg-white/10 hover:bg-white/20">
                                         {roleLabel}
                                     </Badge>
-                                    <Badge variant="outline" className="border-white/30 text-blue-50 bg-white/10 hover:bg-white/20">
+                                    <Badge variant="outline" className="border-white/30 text-white bg-white/10 hover:bg-white/20">
                                         {walletStatus === 'active' ? 'Attivo' : 'In attesa'}
                                     </Badge>
                                 </div>
-                                <p className="text-xs text-blue-100/80 font-mono">
+                                <p className="text-xs text-white/70 font-mono">
                                     Ultimo aggiornamento: {lastUpdate}
                                 </p>
                             </div>
                             <div className="flex gap-3">
-                                <Button className="bg-white text-blue-700 hover:bg-blue-50 font-bold border-0 shadow-lg shadow-black/10">
+                                <Button className="bg-white text-primary hover:bg-primary-foreground font-bold border-0 rounded-lg shadow-lg shadow-black/10">
                                     <ArrowDownLeft size={16} className="mr-2" /> Ricarica Wallet
                                 </Button>
                                 <Button variant="outline" className="border-white/30 text-white bg-white/10 hover:bg-white/20 font-bold backdrop-blur-sm">
@@ -56,38 +56,38 @@ export default function WalletDashboardView({ balance, lastUpdate, invoices, tra
                 </Card>
 
                 {/* Quick Actions Card */}
-                <Card className="border-none shadow-xl shadow-black/[0.02] flex flex-col">
+                <Card className="border-none rounded-xl shadow-card flex flex-col">
                     <CardContent className="p-6 flex-1 flex flex-col justify-center space-y-4">
-                        <h3 className="font-bold text-slate-800 mb-2">Azioni Rapide</h3>
+                        <h3 className="font-bold text-foreground mb-2">Azioni Rapide</h3>
 
-                        <button className="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-white border border-transparent hover:border-slate-100 hover:shadow-md transition-all group flex items-center justify-between">
+                        <button className="w-full text-left p-3 rounded-lg bg-muted hover:bg-muted/80 border border-border hover:shadow-md transition-all group flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <div className="p-2 rounded-lg bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                <div className="p-2 rounded-lg bg-alert-info/10 text-alert-info group-hover:bg-alert-info group-hover:text-white transition-colors">
                                     <History size={16} />
                                 </div>
-                                <span className="text-sm font-bold text-slate-700">Estratto Conto</span>
+                                <span className="text-sm font-bold text-foreground">Estratto Conto</span>
                             </div>
-                            <ChevronRight size={14} className="text-slate-300 group-hover:text-primary transition-all" />
+                            <ChevronRight size={14} className="text-muted-foreground group-hover:text-primary transition-all" />
                         </button>
 
-                        <button className="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-white border border-transparent hover:border-slate-100 hover:shadow-md transition-all group flex items-center justify-between">
+                        <button className="w-full text-left p-3 rounded-lg bg-muted hover:bg-muted/80 border border-border hover:shadow-md transition-all group flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <div className="p-2 rounded-lg bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                                <div className="p-2 rounded-lg bg-destructive/10 text-destructive group-hover:bg-destructive group-hover:text-white transition-colors">
                                     <AlertCircle size={16} />
                                 </div>
-                                <span className="text-sm font-bold text-slate-700">Segnala Problema</span>
+                                <span className="text-sm font-bold text-foreground">Segnala Problema</span>
                             </div>
-                            <ChevronRight size={14} className="text-slate-300 group-hover:text-primary transition-all" />
+                            <ChevronRight size={14} className="text-muted-foreground group-hover:text-primary transition-all" />
                         </button>
 
-                        <button className="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-white border border-transparent hover:border-slate-100 hover:shadow-md transition-all group flex items-center justify-between">
+                        <button className="w-full text-left p-3 rounded-lg bg-muted hover:bg-muted/80 border border-border hover:shadow-md transition-all group flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                                <div className="p-2 rounded-lg bg-alert-success/10 text-alert-success group-hover:bg-alert-success group-hover:text-white transition-colors">
                                     <FileSignature size={16} />
                                 </div>
-                                <span className="text-sm font-bold text-slate-700">Delega Operativa</span>
+                                <span className="text-sm font-bold text-foreground">Delega Operativa</span>
                             </div>
-                            <ChevronRight size={14} className="text-slate-300 group-hover:text-primary transition-all" />
+                            <ChevronRight size={14} className="text-muted-foreground group-hover:text-primary transition-all" />
                         </button>
                     </CardContent>
                 </Card>
@@ -96,43 +96,43 @@ export default function WalletDashboardView({ balance, lastUpdate, invoices, tra
             {/* Main Content: Invoices & History */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Invoices List */}
-                <div className="lg:col-span-2 space-y-4">
+                <div className="lg:col-span-2 space-y-6">
                     <div className="flex items-center justify-between px-2">
                         <div className="flex items-center gap-2">
                             <FileDescription className="text-primary" size={18} />
-                            <h3 className="font-bold text-slate-800">Fatture Addebitate</h3>
+                            <h3 className="font-bold text-foreground">Fatture Addebitate</h3>
                         </div>
                         <Button variant="ghost" size="sm" className="text-xs text-primary font-bold">Vedi Tutte</Button>
                     </div>
 
                     {invoices.map((inv) => (
-                        <Card key={inv.id} className="border-none shadow-md shadow-black/[0.02] hover:shadow-xl hover:shadow-black/[0.04] transition-all group overflow-hidden">
-                            <CardContent className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <Card key={inv.id} className="border-none rounded-lg shadow-card hover:shadow-lg transition-all group overflow-hidden">
+                            <CardContent className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                                 <div className="flex items-start gap-4">
                                     <div className={cn(
-                                        "p-3 rounded-2xl flex items-center justify-center shrink-0",
-                                        inv.status === 'pending' ? "bg-amber-50 text-amber-600" : "bg-emerald-50 text-emerald-600"
+                                        "p-3 rounded-lg flex items-center justify-center shrink-0",
+                                        inv.status === 'pending' ? "bg-alert-warning/10 text-alert-warning" : "bg-alert-success/10 text-alert-success"
                                     )}>
                                         <FileText size={24} strokeWidth={1.5} />
                                     </div>
                                     <div>
                                         <div className="flex items-center gap-2 mb-1">
-                                            <span className="font-bold text-slate-900">{inv.from || 'Fornitore'}</span>
-                                            <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-slate-100 font-mono">FATTURA</Badge>
+                                            <span className="font-bold text-foreground">{inv.from || 'Fornitore'}</span>
+                                            <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-border font-mono">FATTURA</Badge>
                                         </div>
-                                        <div className="flex items-center gap-3 text-xs text-slate-400 font-medium">
+                                        <div className="flex items-center gap-3 text-xs text-muted-foreground font-medium">
                                             <span className="flex items-center gap-1"><Clock size={12} /> {inv.date}</span>
                                             <span className="font-mono">{inv.id}</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="flex items-center justify-between md:justify-end gap-6 border-t md:border-0 pt-4 md:pt-0">
+                                <div className="flex items-center justify-between md:justify-end gap-6 border-t border-border md:border-0 pt-4 md:pt-0">
                                     <div className="text-right">
-                                        <p className="text-lg font-black text-slate-900">{formatCurrency(inv.amount)}</p>
+                                        <p className="text-lg font-black text-foreground">{formatCurrency(inv.amount)}</p>
                                         <span className={cn(
                                             "text-[10px] font-bold uppercase tracking-widest",
-                                            inv.status === 'pending' ? "text-amber-500" : "text-emerald-500"
+                                            inv.status === 'pending' ? "text-alert-warning" : "text-alert-success"
                                         )}>
                                             {inv.status === 'pending' ? 'In attesa pagamento' : 'Saldata'}
                                         </span>
@@ -150,44 +150,44 @@ export default function WalletDashboardView({ balance, lastUpdate, invoices, tra
                     ))}
 
                     {invoices.length === 0 && (
-                        <div className="text-center py-12 bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
-                            <p className="text-sm text-slate-400">Nessuna fattura presente per questo wallet.</p>
+                        <div className="text-center py-12 bg-muted/50 rounded-lg border border-dashed border-border">
+                            <p className="text-sm text-muted-foreground">Nessuna fattura presente per questo wallet.</p>
                         </div>
                     )}
                 </div>
 
                 {/* Right Column: Transactions History */}
-                <div className="space-y-4">
+                <div className="space-y-6">
                     <div className="flex items-center gap-2 px-2">
-                        <History className="text-slate-400" size={18} />
-                        <h3 className="font-bold text-slate-800">Ultime Operazioni</h3>
+                        <History className="text-muted-foreground" size={18} />
+                        <h3 className="font-bold text-foreground">Ultime Operazioni</h3>
                     </div>
 
-                    <Card className="border-none shadow-xl shadow-black/[0.03] overflow-hidden">
+                    <Card className="border-none rounded-lg shadow-card overflow-hidden">
                         <CardContent className="p-0">
                             {transactions.map((tr, idx) => (
                                 <div
                                     key={tr.id}
                                     className={cn(
-                                        "p-4 flex items-center justify-between hover:bg-slate-50 transition-colors border-b border-slate-50",
+                                        "p-4 flex items-center justify-between hover:bg-muted transition-colors border-b border-border",
                                         idx === transactions.length - 1 && "border-0"
                                     )}
                                 >
                                     <div className="flex items-center gap-3">
                                         <div className={cn(
                                             "p-2 rounded-full",
-                                            tr.type === 'topup' ? "bg-emerald-50 text-emerald-600" : "bg-slate-100 text-slate-600"
+                                            tr.type === 'topup' ? "bg-alert-success/10 text-alert-success" : "bg-muted text-muted-foreground"
                                         )}>
                                             {tr.type === 'topup' ? <ArrowDownLeft size={14} /> : <ArrowUpRight size={14} />}
                                         </div>
                                         <div>
-                                            <p className="text-xs font-bold text-slate-900">{tr.type === 'topup' ? 'Ricarica Wallet' : 'Pagamento Fattura'}</p>
-                                            <p className="text-[10px] text-slate-400 font-medium">{tr.date}</p>
+                                            <p className="text-xs font-bold text-foreground">{tr.type === 'topup' ? 'Ricarica Wallet' : 'Pagamento Fattura'}</p>
+                                            <p className="text-[10px] text-muted-foreground font-medium">{tr.date}</p>
                                         </div>
                                     </div>
                                     <span className={cn(
                                         "text-sm font-bold",
-                                        tr.type === 'topup' ? "text-emerald-600" : "text-slate-900"
+                                        tr.type === 'topup' ? "text-alert-success" : "text-foreground"
                                     )}>
                                         {tr.type === 'topup' ? '+' : '-'} {formatCurrency(tr.amount)}
                                     </span>
@@ -195,7 +195,7 @@ export default function WalletDashboardView({ balance, lastUpdate, invoices, tra
                             ))}
                             {transactions.length === 0 && (
                                 <div className="text-center py-8">
-                                    <p className="text-xs text-slate-400">Nessuna operazione recente.</p>
+                                    <p className="text-xs text-muted-foreground">Nessuna operazione recente.</p>
                                 </div>
                             )}
                         </CardContent>

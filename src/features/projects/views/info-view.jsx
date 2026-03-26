@@ -52,19 +52,19 @@ export default function InfoView({ activeApp }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <SectionPanel title="Indirizzi" icon={MapPin}>
-          <InfoGrid items={CONDOMINIUM_DATA.indirizzi} />
+          <InfoGrid items={CONDOMINIUM_DATA.indirizzi} columns={1} />
         </SectionPanel>
 
         <SectionPanel title="Amministratore" icon={User}>
-          <InfoGrid items={CONDOMINIUM_DATA.amministratore} />
+          <InfoGrid items={CONDOMINIUM_DATA.amministratore} columns={1} />
         </SectionPanel>
 
         <SectionPanel title="Dati Catastali" icon={FileText}>
-          <InfoGrid items={CONDOMINIUM_DATA.dati_catastali} />
+          <InfoGrid items={CONDOMINIUM_DATA.dati_catastali} columns={1} />
         </SectionPanel>
 
         <SectionPanel title="Assicurazione" icon={Shield}>
-          <InfoGrid items={CONDOMINIUM_DATA.assicurazione} />
+          <InfoGrid items={CONDOMINIUM_DATA.assicurazione} columns={1} />
         </SectionPanel>
       </div>
 
@@ -74,16 +74,16 @@ export default function InfoView({ activeApp }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <SectionPanel title="Importi">
-          <InfoGrid items={FINANCIAL_DATA.importi} />
+          <InfoGrid items={FINANCIAL_DATA.importi} columns={1} />
         </SectionPanel>
         <SectionPanel title="Durata e Tassi">
-          <InfoGrid items={FINANCIAL_DATA.durata_tassi} />
+          <InfoGrid items={FINANCIAL_DATA.durata_tassi} columns={1} />
         </SectionPanel>
         <SectionPanel title="Garanzie">
-          <InfoGrid items={FINANCIAL_DATA.garanzie} />
+          <InfoGrid items={FINANCIAL_DATA.garanzie} columns={1} />
         </SectionPanel>
         <SectionPanel title="Condizioni">
-          <InfoGrid items={FINANCIAL_DATA.condizioni} />
+          <InfoGrid items={FINANCIAL_DATA.condizioni} columns={1} />
         </SectionPanel>
       </div>
     </div>

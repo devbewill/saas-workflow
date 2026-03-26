@@ -131,7 +131,7 @@ export default function GarePage() {
         </TabsList>
 
         <TabsContent value="gare-disponibili" className="mt-6">
-          <Card>
+          <Card className="rounded-xl shadow-card">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -152,23 +152,11 @@ export default function GarePage() {
                     </TableCell>
                     <TableCell>
                       {gara.status === "Gara chiusa" ? (
-                        <span
-                          className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
-                          style={{
-                            backgroundColor: "rgb(251, 101, 126)",
-                            color: "white",
-                          }}
-                        >
+                        <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-destructive/10 text-destructive">
                           {gara.status}
                         </span>
                       ) : (
-                        <span
-                          className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
-                          style={{
-                            backgroundColor: "rgb(255, 239, 220)",
-                            color: "rgb(142, 77, 0)",
-                          }}
-                        >
+                        <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-alert-warning/10 text-alert-warning">
                           {gara.status}
                         </span>
                       )}
@@ -203,7 +191,7 @@ export default function GarePage() {
         </TabsContent>
 
         <TabsContent value="le-mie-gare" className="mt-6">
-          <Card>
+          <Card className="rounded-xl shadow-card">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -224,33 +212,15 @@ export default function GarePage() {
                     </TableCell>
                     <TableCell>
                       {gara.status === "Rejected" ? (
-                        <span
-                          className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
-                          style={{
-                            backgroundColor: "rgb(251, 101, 126)",
-                            color: "white",
-                          }}
-                        >
+                        <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-destructive/10 text-destructive">
                           {gara.status}
                         </span>
                       ) : gara.status === "Bozza" ? (
-                        <span
-                          className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
-                          style={{
-                            backgroundColor: "rgb(229, 231, 235)",
-                            color: "rgb(75, 85, 99)",
-                          }}
-                        >
+                        <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-muted text-muted-foreground">
                           {gara.status}
                         </span>
                       ) : (
-                        <span
-                          className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
-                          style={{
-                            backgroundColor: "rgb(255, 239, 220)",
-                            color: "rgb(142, 77, 0)",
-                          }}
-                        >
+                        <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-alert-warning/10 text-alert-warning">
                           {gara.status}
                         </span>
                       )}

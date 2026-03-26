@@ -37,7 +37,7 @@ function TeamCard({ slot }) {
 
   if (member) {
     return (
-      <div className="flex items-center gap-4 border border-border rounded-md p-4 bg-card">
+      <div className="flex items-center gap-4 border border-border rounded-lg p-4 bg-card">
         {/* Avatar */}
         <div className="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden">
           {member.avatar ? (
@@ -58,7 +58,7 @@ function TeamCard({ slot }) {
               {member.name} — {slot.role}
             </span>
             {member.registered && (
-              <Badge className="bg-green-100 text-green-700 border-green-200 border text-[10px] px-1.5 py-0">
+              <Badge className="bg-alert-success/10 text-alert-success border-alert-success/30 border text-[10px] px-1.5 py-0">
                 Registrato
               </Badge>
             )}
@@ -100,7 +100,7 @@ function TeamCard({ slot }) {
 
   // Empty slot
   return (
-    <div className="flex items-center gap-4 border border-border rounded-md p-4 bg-card">
+    <div className="flex items-center gap-4 border border-border rounded-lg p-4 bg-card">
       {/* Placeholder avatar */}
       <div className="flex-shrink-0 w-14 h-14 rounded-full bg-muted flex items-center justify-center">
         <User size={24} className="text-muted-foreground/40" />
@@ -110,7 +110,7 @@ function TeamCard({ slot }) {
       <div className="flex-1 min-w-0">
         <span className="text-sm font-medium text-foreground">{slot.role}</span>
         {slot.required && (
-          <p className="text-xs text-muted-foreground mt-0.5">
+          <p className="text-xs text-muted-foreground mt-1">
             Ruolo obbligatorio
           </p>
         )}
@@ -126,14 +126,14 @@ function TeamCard({ slot }) {
 
 export default function TeamView({ activeApp }) {
   return (
-    <div className="pt-4 space-y-4">
+    <div className="pt-4 space-y-6">
       <div>
         <h2 className="text-lg font-bold text-foreground">Team di lavoro</h2>
         <p className="text-sm text-muted-foreground">
           Qui trovi i contatti delle persone coinvolte nel progetto
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {TEAM_SLOTS.map((slot) => (
           <TeamCard key={slot.role} slot={slot} />
         ))}

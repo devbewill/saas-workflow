@@ -26,7 +26,7 @@ export default function DashboardPage() {
       />
 
       {/* Stats grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {STATS.map((stat, i) => (
           <StatCard
             key={i}
@@ -35,7 +35,7 @@ export default function DashboardPage() {
             icon={stat.icon}
           >
             <p
-              className={`text-xs mt-1 ${stat.trend === "up" ? "text-green-600" : "text-red-500"}`}
+              className={`text-xs mt-1 ${stat.trend === "up" ? "text-alert-success" : "text-destructive"}`}
             >
               {stat.change} rispetto al mese scorso
             </p>

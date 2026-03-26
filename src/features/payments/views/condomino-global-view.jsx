@@ -22,8 +22,8 @@ export default function CondominoGlobalView() {
 
     return (
         <div className="container max-w-7xl mx-auto py-8">
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold tracking-tight text-slate-900">I Miei Pagamenti</h1>
+            <div className="mb-6">
+                <h1 className="text-3xl font-bold tracking-tight text-foreground">I Miei Pagamenti</h1>
                 <p className="text-muted-foreground">Riepilogo situazione contabile e scadenze</p>
             </div>
 

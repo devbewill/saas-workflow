@@ -52,7 +52,7 @@ export default function TechMonitorView() {
       />
 
       {/* System metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-6">
         <StatCard
           label="Wallet Attivi"
           value={
@@ -83,7 +83,7 @@ export default function TechMonitorView() {
       <SectionPanel
         title="Stato Wallet (Ultimi 10)"
         icon={Server}
-        className="mb-6"
+        className="mb-6 rounded-xl shadow-card"
       >
         <Table>
           <TableHeader>
@@ -99,7 +99,7 @@ export default function TechMonitorView() {
           <TableBody>
             {allWallets.slice(0, 10).map((w) => (
               <TableRow key={w.id}>
-                <TableCell className="font-mono text-xs">{w.id}</TableCell>
+                <TableCell className="font-mono text-xs text-foreground">{w.id}</TableCell>
                 <TableCell className="text-xs text-muted-foreground">
                   {w.type} / {w.project}
                 </TableCell>
@@ -114,9 +114,9 @@ export default function TechMonitorView() {
                 </TableCell>
                 <TableCell>
                   {w.status === WALLET_STATUS.ACTIVE ? (
-                    <CheckCircle size={16} className="text-green-500" />
+                    <CheckCircle size={16} className="text-alert-success" />
                   ) : (
-                    <AlertTriangle size={16} className="text-yellow-500" />
+                    <AlertTriangle size={16} className="text-alert-warning" />
                   )}
                 </TableCell>
               </TableRow>
@@ -127,7 +127,7 @@ export default function TechMonitorView() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Critical log */}
-        <SectionPanel title="Log Critici" icon={AlertTriangle}>
+        <SectionPanel title="Log Critici" icon={AlertTriangle} className="rounded-xl shadow-card">
           <div className="space-y-3">
             {[
               {
@@ -168,7 +168,7 @@ export default function TechMonitorView() {
         </SectionPanel>
 
         {/* Live activity - Terminal Style */}
-        <Card className="bg-slate-900 border-none shadow-xl text-white overflow-hidden p-5 relative min-h-[220px]">
+        <Card className="bg-slate-900 border-none rounded-xl shadow-card text-white overflow-hidden p-6 relative min-h-[220px]">
           <Terminal
             className="absolute bottom-[-10px] right-[-10px] opacity-10"
             size={100}
@@ -180,24 +180,24 @@ export default function TechMonitorView() {
             </h4>
             <div className="space-y-3 font-mono text-[10px] opacity-80">
               <div className="flex gap-2">
-                <span className="text-slate-500">[14:32:01]</span>
-                <p className="text-emerald-500">
+                <span className="text-muted-foreground">[14:32:01]</span>
+                <p className="text-alert-success">
                   WLT-PRJ-001-ADM: Payout recognized (€2.450)
                 </p>
               </div>
               <div className="flex gap-2">
-                <span className="text-slate-500">[14:32:05]</span>
+                <span className="text-muted-foreground">[14:32:05]</span>
                 <p>WLT-PRJ-005-IMP: KYC Documents uploaded</p>
               </div>
               <div className="flex gap-2">
-                <span className="text-slate-500">[14:32:12]</span>
-                <p className="text-amber-500">
+                <span className="text-muted-foreground">[14:32:12]</span>
+                <p className="text-alert-warning">
                   System: Retry webhook WLT-PRJ-009...
                 </p>
               </div>
               <div className="flex gap-2">
-                <span className="text-slate-500">[14:32:15]</span>
-                <p className="text-blue-400">
+                <span className="text-muted-foreground">[14:32:15]</span>
+                <p className="text-alert-info">
                   WLT-PRJ-001-CST: Status changed → ACTIVE
                 </p>
               </div>

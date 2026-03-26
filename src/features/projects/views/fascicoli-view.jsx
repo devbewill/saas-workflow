@@ -127,9 +127,9 @@ export default function FascicoliView({ activeApp }) {
   };
 
   return (
-    <div className="space-y-4 pt-4">
+    <div className="space-y-6 pt-4">
       <div className="flex justify-between items-center">
-        <h3 className="text-lg font-semibold">Fascicoli Documentali</h3>
+        <h3 className="text-lg font-semibold text-foreground">Fascicoli Documentali</h3>
         <Button className="gap-2" onClick={openNew}>
           <Plus size={14} />
           Nuovo Fascicolo
@@ -143,7 +143,7 @@ export default function FascicoliView({ activeApp }) {
           description="Crea il primo fascicolo documentale per organizzare i documenti."
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {fascicoli.map((f) => (
             <SectionPanel
               key={f.id}
@@ -168,19 +168,19 @@ export default function FascicoliView({ activeApp }) {
                 </div>
               }
             >
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground">Stato</span>
+                  <span className="text-xs font-medium text-muted-foreground">Stato</span>
                   <StatusBadge status={f.status}>{f.status}</StatusBadge>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-xs font-medium text-muted-foreground">
                     Documenti
                   </span>
                   <Badge variant="outline">{f.documentIds.length}</Badge>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-xs font-medium text-muted-foreground">
                     Aggiornato
                   </span>
                   <span className="text-sm text-muted-foreground">
@@ -188,7 +188,7 @@ export default function FascicoliView({ activeApp }) {
                   </span>
                 </div>
                 {f.isSignatureEnabled && (
-                  <div className="flex items-center gap-2 text-green-600 text-xs">
+                  <div className="flex items-center gap-2 text-alert-success text-xs">
                     <PenTool size={12} />
                     Firma digitale richiesta
                   </div>
@@ -213,10 +213,10 @@ export default function FascicoliView({ activeApp }) {
             </SheetDescription>
           </SheetHeader>
 
-          <div className="flex-1 overflow-y-auto space-y-5 mt-6">
+          <div className="flex-1 overflow-y-auto space-y-6 mt-6">
             {/* Name */}
             <div className="space-y-2">
-              <Label>Nome Fascicolo</Label>
+              <Label className="text-sm font-medium text-muted-foreground">Nome Fascicolo</Label>
               <Input
                 placeholder="Es. Documenti Amministratore"
                 value={formData.name}
@@ -228,7 +228,7 @@ export default function FascicoliView({ activeApp }) {
 
             {/* Status */}
             <div className="space-y-2">
-              <Label>Stato</Label>
+              <Label className="text-sm font-medium text-muted-foreground">Stato</Label>
               <Select
                 value={formData.status}
                 onValueChange={(val) =>
@@ -247,7 +247,7 @@ export default function FascicoliView({ activeApp }) {
             </div>
 
             {/* Document selection */}
-            <div className="space-y-2">
+            <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <Label>Seleziona Documenti</Label>
                 <span className="text-xs text-muted-foreground">
@@ -280,9 +280,9 @@ export default function FascicoliView({ activeApp }) {
             </div>
 
             {/* Digital signature switch */}
-            <div className="flex items-center justify-between rounded-lg border p-4">
-              <div className="space-y-1">
-                <Label htmlFor="sig-switch">Abilita Firma Digitale</Label>
+            <div className="flex items-center justify-between rounded-lg border p-6">
+              <div className="space-y-2">
+                <Label htmlFor="sig-switch" className="text-sm font-medium text-foreground">Abilita Firma Digitale</Label>
                 <p className="text-xs text-muted-foreground">
                   Richiedi firma massiva per i documenti in questo fascicolo.
                 </p>
@@ -300,7 +300,7 @@ export default function FascicoliView({ activeApp }) {
             </div>
           </div>
 
-          <SheetFooter className="mt-6">
+          <SheetFooter className="mt-8">
             <div className="flex flex-col gap-3 w-full">
               <Button className="w-full gap-2" onClick={handleSave}>
                 <Save size={14} />

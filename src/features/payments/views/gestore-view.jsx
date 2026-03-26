@@ -62,11 +62,11 @@ export default function GestoreView() {
   const getStatusIcon = (status) => {
     switch (status) {
       case WALLET_STATUS.ACTIVE:
-        return <CheckCircle2 className="w-4 h-4 text-emerald-500" />;
+        return <CheckCircle2 className="w-4 h-4 text-alert-success" />;
       case WALLET_STATUS.PENDING:
-        return <Clock className="w-4 h-4 text-amber-500" />;
+        return <Clock className="w-4 h-4 text-alert-warning" />;
       case WALLET_STATUS.TO_ACTIVATE:
-        return <AlertCircle className="w-4 h-4 text-slate-300" />;
+        return <AlertCircle className="w-4 h-4 text-muted-foreground" />;
       default:
         return null;
     }
@@ -78,7 +78,7 @@ export default function GestoreView() {
         return (
           <Badge
             variant="outline"
-            className="bg-emerald-50 text-emerald-700 border-emerald-100 text-[10px] font-bold"
+            className="bg-alert-success/10 text-alert-success border-alert-success/30 text-[10px] font-bold"
           >
             Attivo
           </Badge>
@@ -87,7 +87,7 @@ export default function GestoreView() {
         return (
           <Badge
             variant="outline"
-            className="bg-amber-50 text-amber-700 border-amber-100 text-[10px] font-bold"
+            className="bg-alert-warning/10 text-alert-warning border-alert-warning/30 text-[10px] font-bold"
           >
             In attesa
           </Badge>
@@ -96,7 +96,7 @@ export default function GestoreView() {
         return (
           <Badge
             variant="outline"
-            className="bg-slate-50 text-slate-500 border-slate-100 text-[10px] font-bold"
+            className="bg-muted text-muted-foreground border border-border text-[10px] font-bold"
           >
             Da attivare
           </Badge>
@@ -120,7 +120,7 @@ export default function GestoreView() {
       />
 
       {/* KPI */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         <StatCard
           label="Volume Transato"
           value={formatCurrency(totalInvoiced)}
@@ -136,7 +136,7 @@ export default function GestoreView() {
       </div>
 
       {/* Search */}
-      <div className="mb-4">
+      <div className="mb-6">
         <SearchInput
           placeholder="Cerca progetto, ID o condominio..."
           value={search}
@@ -146,10 +146,10 @@ export default function GestoreView() {
       </div>
 
       {/* Table */}
-      <Card className="overflow-hidden border-none shadow-xl shadow-black/[0.02]">
+      <Card className="overflow-hidden rounded-xl shadow-card">
         <Table>
           <TableHeader>
-            <TableRow className="bg-slate-50/50 hover:bg-slate-50/50">
+            <TableRow className="bg-muted/50 hover:bg-muted/50">
               <TableHead className="w-[250px] font-bold uppercase text-[11px] tracking-wider text-primary/60">
                 Progetto
               </TableHead>
@@ -185,10 +185,10 @@ export default function GestoreView() {
               >
                 <TableCell>
                   <div className="flex flex-col">
-                    <span className="font-bold text-sm text-primary group-hover:text-primary transition-colors">
+                    <span className="font-bold text-sm text-foreground group-hover:text-foreground transition-colors">
                       {project.name}
                     </span>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-[10px] font-mono text-muted-foreground">
                       #{project.id} · {project.owner}
                     </span>
                   </div>
@@ -212,16 +212,16 @@ export default function GestoreView() {
                                 className={cn(
                                   "w-3.5 h-3.5 rounded-full border-2 border-white ring-1 shadow-sm transition-transform hover:scale-125 hover:z-10 cursor-pointer",
                                   status === WALLET_STATUS.ACTIVE
-                                    ? "bg-emerald-500 ring-emerald-200"
+                                    ? "bg-alert-success ring-alert-success/20"
                                     : status === WALLET_STATUS.PENDING
-                                      ? "bg-amber-500 ring-amber-200"
-                                      : "bg-slate-300 ring-slate-100",
+                                      ? "bg-alert-warning ring-alert-warning/20"
+                                      : "bg-muted-foreground ring-muted",
                                 )}
                                 title={`Condomino ${idx + 1}: ${status}`}
                               />
                             ))}
                           </div>
-                          <span className="text-[9px] font-bold text-slate-400 uppercase tracking-tighter">
+                          <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-tighter">
                             {project.wallets[role].length} Unit
                           </span>
                         </div>
@@ -236,12 +236,12 @@ export default function GestoreView() {
                 ))}
 
                 <TableCell className="text-right">
-                  <span className="font-bold text-sm text-primary">
+                  <span className="font-bold text-sm text-foreground">
                     {formatCurrency(project.totalInvoices || 0)}
                   </span>
                 </TableCell>
 
-                <TableCell className="text-right text-xs font-semibold text-slate-500">
+                <TableCell className="text-right text-xs font-semibold text-muted-foreground">
                   {project.updated}
                 </TableCell>
               </TableRow>

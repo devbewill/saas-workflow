@@ -164,13 +164,13 @@ export default function ScoringView({ project, activeApp }) {
     const media = totalPunteggio / criteria.length;
     const allFilled = criteria.every((c) => c.voto !== 0);
 
-    let grade = { label: "C", color: "bg-red-500" };
-    if (media >= 4.0) grade = { label: "A1", color: "bg-green-500" };
+    let grade = { label: "C", color: "bg-destructive text-white" };
+    if (media >= 4.0) grade = { label: "A1", color: "bg-alert-success text-white" };
     else if (media >= 2.91)
-      grade = { label: "A2", color: "bg-green-300 text-green-900" };
+      grade = { label: "A2", color: "bg-alert-success/80 text-white" };
     else if (media >= 1.91)
-      grade = { label: "B1", color: "bg-yellow-400 text-yellow-900" };
-    else if (media >= 1.21) grade = { label: "B2", color: "bg-orange-400" };
+      grade = { label: "B1", color: "bg-alert-warning text-white" };
+    else if (media >= 1.21) grade = { label: "B2", color: "bg-brand-gold text-white" };
 
     return { media, grade, allFilled };
   }, [criteria]);
@@ -209,7 +209,7 @@ export default function ScoringView({ project, activeApp }) {
                 </SheetHeader>
 
                 <div className="space-y-6">
-                  <div className="flex items-center gap-4 p-4 bg-muted/50 rounded-lg">
+                  <div className="flex items-center gap-4 p-6 bg-muted/30 rounded-lg">
                     <div className="grid gap-1.5 flex-1">
                       <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
                         ID Condominio
@@ -302,14 +302,14 @@ export default function ScoringView({ project, activeApp }) {
                   {/* Result Section */}
                   <div
                     className={cn(
-                      "transition-all duration-500 ease-in-out p-6 rounded-xl border-2 flex flex-col items-center gap-4",
+                      "transition-all duration-500 ease-in-out p-6 rounded-lg border-2 flex flex-col items-center gap-6",
                       calculationResults.allFilled
                         ? "bg-background border-primary"
-                        : "bg-muted/30 border-dashed border-muted-foreground/30 opacity-60",
+                        : "bg-muted/20 border-dashed border-muted-foreground/30 opacity-60",
                     )}
                   >
                     {!calculationResults.allFilled && (
-                      <div className="flex items-center gap-2 text-muted-foreground mb-2">
+                      <div className="flex items-center gap-2 text-alert-warning mb-2">
                         <AlertCircle size={18} />
                         <span className="text-sm font-medium">
                           Completa tutti i 12 campi per visualizzare il
@@ -346,40 +346,40 @@ export default function ScoringView({ project, activeApp }) {
                       </div>
                     </div>
 
-                    <div className="w-full grid grid-cols-5 gap-1 mt-4">
+                    <div className="w-full grid grid-cols-5 gap-2 mt-6">
                       {[
-                        { label: "C", range: "< 1.21", color: "bg-red-500" },
+                        { label: "C", range: "< 1.21", color: "bg-destructive" },
                         {
                           label: "B2",
                           range: "1.21-1.90",
-                          color: "bg-orange-400",
+                          color: "bg-brand-gold",
                         },
                         {
                           label: "B1",
                           range: "1.91-2.90",
-                          color: "bg-yellow-400",
+                          color: "bg-alert-warning",
                         },
                         {
                           label: "A2",
                           range: "2.91-3.99",
-                          color: "bg-green-300",
+                          color: "bg-alert-success/80",
                         },
-                        { label: "A1", range: "≥ 4.00", color: "bg-green-500" },
+                        { label: "A1", range: "≥ 4.00", color: "bg-alert-success" },
                       ].map((r) => (
                         <div
                           key={r.label}
-                          className="flex flex-col items-center gap-1"
+                          className="flex flex-col items-center gap-2"
                         >
                           <div
                             className={cn(
-                              "w-full h-1.5 rounded-full transition-opacity",
+                              "w-full h-2 rounded-full transition-opacity",
                               r.color,
                               calculationResults.grade.label === r.label
                                 ? "opacity-100 ring-2 ring-offset-2 ring-primary"
-                                : "opacity-30",
+                                : "opacity-40",
                             )}
                           />
-                          <span className="text-[10px] font-bold">
+                          <span className="text-[10px] font-bold text-foreground">
                             {r.label}
                           </span>
                         </div>
@@ -444,7 +444,7 @@ export default function ScoringView({ project, activeApp }) {
                 </div>
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center p-8 border rounded-xl bg-muted/20 border-dashed">
+              <div className="flex flex-col items-center justify-center p-8 border rounded-lg bg-muted/10 border-dashed">
                 <Calculator className="w-12 h-12 text-muted-foreground/40 mb-3" />
                 <p className="text-sm text-muted-foreground text-center">
                   Nessuna valutazione salvata per questo condominio.
@@ -461,30 +461,30 @@ export default function ScoringView({ project, activeApp }) {
                 Come funziona il calcolo?
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                <div className="p-3 bg-muted/30 rounded-lg">
-                  <p className="font-medium">Pesi Differenziati</p>
-                  <p className="text-xs text-muted-foreground mt-1">
+                <div className="p-4 bg-muted/20 rounded-lg">
+                  <p className="font-medium text-foreground">Pesi Differenziati</p>
+                  <p className="text-xs text-muted-foreground mt-2">
                     Criteri come morosità e bilanci hanno un impatto maggiore
                     sul punteggio finale (fino a 2.0x).
                   </p>
                 </div>
-                <div className="p-3 bg-muted/30 rounded-lg">
-                  <p className="font-medium">Grading Alfanumerico</p>
-                  <p className="text-xs text-muted-foreground mt-1">
+                <div className="p-4 bg-muted/20 rounded-lg">
+                  <p className="font-medium text-foreground">Grading Alfanumerico</p>
+                  <p className="text-xs text-muted-foreground mt-2">
                     Da A1 (Eccellente) a C (Critico) basato sulla media
                     ponderata di 12 parametri chiave.
                   </p>
                 </div>
-                <div className="p-3 bg-muted/30 rounded-lg">
-                  <p className="font-medium">Real-time Feedback</p>
-                  <p className="text-xs text-muted-foreground mt-1">
+                <div className="p-4 bg-muted/20 rounded-lg">
+                  <p className="font-medium text-foreground">Real-time Feedback</p>
+                  <p className="text-xs text-muted-foreground mt-2">
                     Il punteggio si aggiorna istantaneamente durante
                     l'inserimento dei dati dell'analista.
                   </p>
                 </div>
-                <div className="p-3 bg-muted/30 rounded-lg">
-                  <p className="font-medium">Supporto Operativo</p>
-                  <p className="text-xs text-muted-foreground mt-1">
+                <div className="p-4 bg-muted/20 rounded-lg">
+                  <p className="font-medium text-foreground">Supporto Operativo</p>
+                  <p className="text-xs text-muted-foreground mt-2">
                     Ogni riga include suggerimenti di input per garantire
                     coerenza nella valutazione.
                   </p>

@@ -221,16 +221,16 @@ export default function DocumentsView({ activeApp }) {
   const pendingCount = filtered.filter((d) => d.file === "--").length;
 
   return (
-    <div className="space-y-4 pt-4">
+    <div className="space-y-6 pt-4">
       {/* Toolbar */}
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-6">
         <SearchInput
           placeholder="Cerca documento..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="max-w-sm"
         />
-        <div className="flex gap-2 items-center">
+        <div className="flex gap-3 items-center">
           {filterCategory && (
             <Button
               variant="ghost"
@@ -241,7 +241,7 @@ export default function DocumentsView({ activeApp }) {
             </Button>
           )}
           <Badge variant="outline" className="gap-1.5">
-            <CheckCircle2 size={12} className="text-green-600" />
+            <CheckCircle2 size={12} className="text-alert-success" />
             {uploadedCount} caricati
           </Badge>
           <Badge variant="outline" className="gap-1.5">
@@ -252,7 +252,7 @@ export default function DocumentsView({ activeApp }) {
       </div>
 
       {/* Category pills */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-3">
         {categories.map((cat) => (
           <Button
             key={cat}
@@ -297,7 +297,7 @@ export default function DocumentsView({ activeApp }) {
                 >
                   <TableCell>
                     {isUploaded ? (
-                      <CheckCircle2 size={16} className="text-green-600" />
+                      <CheckCircle2 size={16} className="text-alert-success" />
                     ) : (
                       <Circle size={16} className="text-muted-foreground" />
                     )}
@@ -339,7 +339,7 @@ export default function DocumentsView({ activeApp }) {
                         size={14}
                         className={
                           doc.isSigned
-                            ? "text-green-600"
+                            ? "text-alert-success"
                             : "text-muted-foreground"
                         }
                       />

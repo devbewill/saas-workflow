@@ -113,7 +113,7 @@ export default function PaymentsView({ activeApp }) {
         return (
           <Badge
             variant="outline"
-            className="bg-emerald-50 text-emerald-700 border-emerald-100 text-[10px] font-bold"
+            className="bg-alert-success/10 text-alert-success border-alert-success/30 text-[10px] font-bold"
           >
             ATTIVO
           </Badge>
@@ -122,7 +122,7 @@ export default function PaymentsView({ activeApp }) {
         return (
           <Badge
             variant="outline"
-            className="bg-amber-50 text-amber-700 border-amber-100 text-[10px] font-bold"
+            className="bg-alert-warning/10 text-alert-warning border-alert-warning/30 text-[10px] font-bold"
           >
             IN ATTESA
           </Badge>
@@ -131,7 +131,7 @@ export default function PaymentsView({ activeApp }) {
         return (
           <Badge
             variant="outline"
-            className="bg-slate-50 text-slate-500 border-slate-100 text-[10px] font-bold"
+            className="bg-muted/50 text-muted-foreground border-muted text-[10px] font-bold"
           >
             DA ATTIVARE
           </Badge>
@@ -218,18 +218,18 @@ export default function PaymentsView({ activeApp }) {
   return (
     <div className="space-y-6 pt-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card className="border-none shadow-lg shadow-black/[0.03] bg-white rounded-2xl overflow-hidden">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card className="border-none shadow-lg shadow-black/[0.03] bg-white rounded-xl overflow-hidden">
           <CardContent className="p-6">
             <div className="flex items-center gap-4">
-              <div className="p-3 bg-blue-50 rounded-xl text-primary">
+              <div className="p-3 bg-alert-info/10 rounded-xl text-alert-info">
                 <TrendingUp size={20} />
               </div>
               <div>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
                   Totale Fatturato
                 </p>
-                <p className="text-xl font-black text-primary">
+                <p className="text-xl font-black text-foreground">
                   {formatCurrency(paymentData.totalInvoices)}
                 </p>
               </div>
@@ -237,17 +237,17 @@ export default function PaymentsView({ activeApp }) {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-lg shadow-black/[0.03] bg-white rounded-2xl overflow-hidden">
+        <Card className="border-none shadow-lg shadow-black/[0.03] bg-white rounded-xl overflow-hidden">
           <CardContent className="p-6">
             <div className="flex items-center gap-4">
-              <div className="p-3 bg-amber-50 rounded-xl text-amber-600">
+              <div className="p-3 bg-alert-warning/10 rounded-xl text-alert-warning">
                 <HandCoins size={20} />
               </div>
               <div>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
                   Pendenze Totali
                 </p>
-                <p className="text-xl font-black text-amber-600">
+                <p className="text-xl font-black text-alert-warning">
                   {formatCurrency(totalToPay)}
                 </p>
               </div>
@@ -259,7 +259,7 @@ export default function PaymentsView({ activeApp }) {
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
         {/* Parti Comuni */}
         {visibleCommonRoles.length > 0 && (
-          <div className="space-y-4">
+          <div className="space-y-6">
             <div className="flex items-center gap-2 px-1">
               <Building2 size={16} className="text-primary" />
               <h3 className="text-[11px] font-black tracking-[0.2em] text-primary/60 uppercase">
@@ -267,7 +267,7 @@ export default function PaymentsView({ activeApp }) {
               </h3>
             </div>
 
-            <Accordion type="single" collapsible className="space-y-3">
+            <Accordion type="single" collapsible className="space-y-4">
               {COMMON_ROLES.filter((r) =>
                 visibleCommonRoles.includes(r.id),
               ).map((role) => {
@@ -278,7 +278,7 @@ export default function PaymentsView({ activeApp }) {
                   <AccordionItem
                     key={role.id}
                     value={role.id}
-                    className="border-none shadow-xl shadow-black/[0.02] bg-white rounded-2xl overflow-hidden group data-[state=open]:ring-2 data-[state=open]:ring-primary/5"
+                    className="border-none shadow-xl shadow-black/[0.02] bg-white rounded-xl overflow-hidden group data-[state=open]:ring-2 data-[state=open]:ring-primary/5"
                   >
                     <AccordionTrigger className="hover:no-underline px-6 py-4 transition-all hover:bg-slate-50/50">
                       <div className="flex flex-1 items-center justify-between gap-4 text-left">
@@ -348,9 +348,9 @@ export default function PaymentsView({ activeApp }) {
                                 key={inv.id}
                                 className="h-10 border-b border-border/20 last:border-0 hover:bg-transparent"
                               >
-                                <TableCell className="font-bold text-xs text-primary">
+                                <TableCell className="font-bold text-xs text-foreground">
                                   {inv.id}{" "}
-                                  <span className="font-normal text-slate-400 text-[10px] ml-1">
+                                  <span className="font-normal text-muted-foreground text-[10px] ml-1">
                                     {inv.date}
                                   </span>
                                 </TableCell>
@@ -359,11 +359,11 @@ export default function PaymentsView({ activeApp }) {
                                 </TableCell>
                                 <TableCell className="text-right">
                                   {inv.status === "paid" ? (
-                                    <span className="text-[10px] font-bold text-emerald-600 flex items-center justify-end gap-1">
+                                    <span className="text-[10px] font-bold text-alert-success flex items-center justify-end gap-1">
                                       <CheckCircle2 size={10} /> PAGATA
                                     </span>
                                   ) : (
-                                    <span className="text-[10px] font-bold text-amber-600 flex items-center justify-end gap-1">
+                                    <span className="text-[10px] font-bold text-alert-warning flex items-center justify-end gap-1">
                                       <Clock size={10} /> PENDENTE
                                     </span>
                                   )}
@@ -374,7 +374,7 @@ export default function PaymentsView({ activeApp }) {
                               <TableRow>
                                 <TableCell
                                   colSpan={3}
-                                  className="h-16 text-center text-xs text-slate-400 italic"
+                                  className="h-16 text-center text-xs text-muted-foreground italic"
                                 >
                                   Nessuna fattura presente.
                                 </TableCell>
@@ -393,7 +393,7 @@ export default function PaymentsView({ activeApp }) {
 
         {/* Parti Private */}
         {showPrivateParties && (
-          <div className="space-y-4">
+          <div className="space-y-6">
             <div className="flex items-center gap-2 px-1">
               <UserCircle2 size={16} className="text-primary" />
               <h3 className="text-[11px] font-black tracking-[0.2em] text-primary/60 uppercase">
@@ -401,7 +401,7 @@ export default function PaymentsView({ activeApp }) {
               </h3>
             </div>
 
-            <Accordion type="multiple" className="space-y-3">
+            <Accordion type="multiple" className="space-y-4">
               {condoWallets.map((status, idx) => {
                 // Filter specific unit for Condomino role
                 if (visibleCondoIndex !== null && idx !== visibleCondoIndex)
@@ -414,12 +414,12 @@ export default function PaymentsView({ activeApp }) {
                   <AccordionItem
                     key={condoId}
                     value={condoId}
-                    className="border-none shadow-xl shadow-black/[0.02] bg-white rounded-2xl overflow-hidden border-l-4 border-l-blue-400"
+                    className="border-none shadow-xl shadow-black/[0.02] bg-white rounded-xl overflow-hidden border-l-4 border-l-alert-info"
                   >
                     <AccordionTrigger className="hover:no-underline px-6 py-4 transition-all hover:bg-slate-50/50">
                       <div className="flex flex-1 items-center justify-between gap-4 text-left">
                         <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-[11px] font-black text-primary border border-blue-100">
+                          <div className="w-10 h-10 bg-alert-info/10 rounded-xl flex items-center justify-center text-[11px] font-black text-alert-info border border-alert-info/30">
                             C{idx + 1}
                           </div>
                           <div>
@@ -440,15 +440,15 @@ export default function PaymentsView({ activeApp }) {
                             {getStatusBadge(status)}
                           </div>
                           <div className="text-right min-w-[80px]">
-                            <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest mb-1">
+                            <p className="text-[9px] text-muted-foreground font-bold uppercase tracking-widest mb-1">
                               Da Pagare
                             </p>
                             <p
                               className={cn(
                                 "font-black text-sm",
                                 toPay > 0
-                                  ? "text-amber-600"
-                                  : "text-emerald-600",
+                                  ? "text-alert-warning"
+                                  : "text-alert-success",
                               )}
                             >
                               {formatCurrency(toPay)}
@@ -457,11 +457,11 @@ export default function PaymentsView({ activeApp }) {
                         </div>
                       </div>
                     </AccordionTrigger>
-                    <AccordionContent className="px-6 pb-6 pt-2 border-t border-slate-50">
+                    <AccordionContent className="px-6 pb-6 pt-2 border-t border-muted">
                       <div className="rounded-xl border border-border/40 overflow-hidden mt-4">
                         <Table>
                           <TableHeader>
-                            <TableRow className="bg-slate-50/50 hover:bg-slate-50/50">
+                            <TableRow className="bg-muted/30 hover:bg-muted/30">
                               <TableHead className="text-[10px] font-bold uppercase h-9">
                                 Fattura
                               </TableHead>
@@ -479,9 +479,9 @@ export default function PaymentsView({ activeApp }) {
                                 key={inv.id}
                                 className="h-10 border-b border-border/20 last:border-0 hover:bg-transparent"
                               >
-                                <TableCell className="font-bold text-xs text-primary">
+                                <TableCell className="font-bold text-xs text-foreground">
                                   {inv.id}{" "}
-                                  <span className="font-normal text-slate-400 text-[10px] ml-1">
+                                  <span className="font-normal text-muted-foreground text-[10px] ml-1">
                                     {inv.date}
                                   </span>
                                 </TableCell>
@@ -490,11 +490,11 @@ export default function PaymentsView({ activeApp }) {
                                 </TableCell>
                                 <TableCell className="text-right">
                                   {inv.status === "paid" ? (
-                                    <span className="text-[10px] font-bold text-emerald-600 flex items-center justify-end gap-1">
+                                    <span className="text-[10px] font-bold text-alert-success flex items-center justify-end gap-1">
                                       <CheckCircle2 size={10} /> PAGATA
                                     </span>
                                   ) : (
-                                    <span className="text-[10px] font-bold text-amber-600 flex items-center justify-end gap-1">
+                                    <span className="text-[10px] font-bold text-alert-warning flex items-center justify-end gap-1">
                                       <Clock size={10} /> PENDENTE
                                     </span>
                                   )}
@@ -505,7 +505,7 @@ export default function PaymentsView({ activeApp }) {
                               <TableRow>
                                 <TableCell
                                   colSpan={3}
-                                  className="h-16 text-center text-xs text-slate-400 italic"
+                                  className="h-16 text-center text-xs text-muted-foreground italic"
                                 >
                                   Nessuna fattura presente.
                                 </TableCell>

@@ -50,28 +50,28 @@ const getRiskConfig = (outcome) => {
     };
   if (outcome.startsWith("rosso"))
     return {
-      color: "bg-red-500",
-      textColor: "text-red-600",
+      color: "bg-destructive/10",
+      textColor: "text-destructive",
       label: "KO",
       icon: "✕",
     };
   if (outcome.startsWith("arancione"))
     return {
-      color: "bg-orange-500",
-      textColor: "text-orange-600",
+      color: "bg-brand-gold/10",
+      textColor: "text-brand-gold",
       label: "Forzante",
       icon: "⚠",
     };
   if (outcome === "verde-medio")
     return {
-      color: "bg-green-500",
-      textColor: "text-green-600",
+      color: "bg-alert-success/10",
+      textColor: "text-alert-success",
       label: "Rischio Medio",
       icon: "✓",
     };
   return {
-    color: "bg-green-500",
-    textColor: "text-green-600",
+    color: "bg-alert-success/10",
+    textColor: "text-alert-success",
     label: "Rischio Basso",
     icon: "✓",
   };
@@ -87,21 +87,21 @@ const getDbConfig = (outcome) => {
     };
   if (outcome === "rosso")
     return {
-      color: "bg-red-500",
-      textColor: "text-red-600",
+      color: "bg-destructive/10",
+      textColor: "text-destructive",
       label: "KO",
       icon: "✕",
     };
   if (outcome === "arancione")
     return {
-      color: "bg-orange-500",
-      textColor: "text-orange-600",
+      color: "bg-brand-gold/10",
+      textColor: "text-brand-gold",
       label: "Da verificare",
       icon: "⚠",
     };
   return {
-    color: "bg-green-500",
-    textColor: "text-green-600",
+    color: "bg-alert-success/10",
+    textColor: "text-alert-success",
     label: "Positivo",
     icon: "✓",
   };
@@ -119,7 +119,7 @@ function NoteSection({ title, notes, onAddNote }) {
   };
 
   return (
-    <div className="space-y-3 pt-4 border-t">
+    <div className="space-y-3 pt-6 border-t">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <MessageSquare size={14} className="text-primary" />
@@ -131,7 +131,7 @@ function NoteSection({ title, notes, onAddNote }) {
           {notes.length} note
         </Badge>
       </div>
-      <div className="space-y-2">
+      <div className="space-y-3">
         <Textarea
           placeholder="Scrivi una nota per il team..."
           value={text}
@@ -158,14 +158,14 @@ function NoteSection({ title, notes, onAddNote }) {
           </Button>
         </div>
       </div>
-      <div className="space-y-2 max-h-[240px] overflow-y-auto">
+      <div className="space-y-3 max-h-[240px] overflow-y-auto">
         {notes.length === 0 ? (
           <p className="text-xs text-muted-foreground text-center py-4">
             Nessuna nota presente
           </p>
         ) : (
           notes.map((note) => (
-            <div key={note.id} className="rounded-lg border p-3 space-y-1">
+            <div key={note.id} className="rounded-lg border p-3 space-y-2">
               <p className="text-sm">{note.text}</p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -247,13 +247,13 @@ export default function AmlView({ activeApp }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* ========== AML Verification (Left) ========== */}
         <SectionPanel title="Verifica AML (HAWK)" icon={ShieldAlert}>
-          <div className="space-y-4">
+          <div className="space-y-6">
             {/* Risk Indicator */}
-            <div className="flex items-center justify-center py-4 border-y border-dashed">
-              <div className="flex flex-col items-center gap-2">
+            <div className="flex items-center justify-center py-6 border-y border-dashed">
+              <div className="flex flex-col items-center gap-3">
                 <div
                   className={cn(
-                    "w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl font-semibold shadow-lg transition-all",
+                    "w-16 h-16 rounded-full flex items-center justify-center text-2xl font-semibold shadow-lg transition-all",
                     riskConfig.color,
                   )}
                 >
@@ -272,7 +272,7 @@ export default function AmlView({ activeApp }) {
 
             {/* Outcome selector */}
             <div className="space-y-2">
-              <Label>Esito AML</Label>
+              <Label className="text-sm font-medium text-muted-foreground">Esito AML</Label>
               <Select value={amlOutcome} onValueChange={setAmlOutcome}>
                 <SelectTrigger>
                   <SelectValue placeholder="Seleziona esito..." />
@@ -290,7 +290,7 @@ export default function AmlView({ activeApp }) {
             {/* Forzante warning + extra upload */}
             {isForzante && (
               <div className="space-y-3 animate-in slide-in-from-top-2">
-                <div className="rounded-lg bg-yellow-50 border border-yellow-200 p-4 text-sm text-yellow-800">
+                <div className="rounded-lg bg-brand-gold/10 border border-brand-gold/30 p-4 text-sm text-brand-gold">
                   <div className="flex items-center gap-2 font-semibold mb-1">
                     <AlertTriangle size={16} />
                     Verifica Rafforzata Richiesta
@@ -330,13 +330,13 @@ export default function AmlView({ activeApp }) {
 
         {/* ========== Database Checks (Right) ========== */}
         <SectionPanel title="Controllo Banche Dati" icon={Database}>
-          <div className="space-y-4">
+          <div className="space-y-6">
             {/* DB Risk Indicator */}
-            <div className="flex items-center justify-center py-4 border-y border-dashed">
-              <div className="flex flex-col items-center gap-2">
+            <div className="flex items-center justify-center py-6 border-y border-dashed">
+              <div className="flex flex-col items-center gap-3">
                 <div
                   className={cn(
-                    "w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl font-semibold shadow-lg transition-all",
+                    "w-16 h-16 rounded-full flex items-center justify-center text-2xl font-semibold shadow-lg transition-all",
                     dbConfig.color,
                   )}
                 >
@@ -355,7 +355,7 @@ export default function AmlView({ activeApp }) {
 
             {/* Outcome selector */}
             <div className="space-y-2">
-              <Label>Esito Banche Dati</Label>
+              <Label className="text-sm font-medium text-muted-foreground">Esito Banche Dati</Label>
               <Select value={dbOutcome} onValueChange={setDbOutcome}>
                 <SelectTrigger>
                   <SelectValue placeholder="Seleziona esito..." />
