@@ -1,0 +1,56 @@
+{
+  "spacing": [
+    { "name": "0", "value": "0px", "tailwind": "p-0 / m-0 / gap-0", "usage": "No spacing" },
+    { "name": "1", "value": "0.25rem (4px)", "tailwind": "p-1 / m-1 / gap-1", "usage": "Micro spacing" },
+    { "name": "2", "value": "0.5rem (8px)", "tailwind": "p-2 / m-2 / gap-2", "usage": "Small spacing" },
+    { "name": "3", "value": "0.75rem (12px)", "tailwind": "p-3 / m-3 / gap-3", "usage": "Standard spacing" },
+    { "name": "4", "value": "1rem (16px)", "tailwind": "p-4 / m-4 / gap-4", "usage": "Component padding" },
+    { "name": "6", "value": "1.5rem (24px)", "tailwind": "p-6 / m-6 / gap-6", "usage": "Card/section padding" },
+    { "name": "8", "value": "2rem (32px)", "tailwind": "p-8 / m-8 / gap-8", "usage": "Large spacing" },
+    { "name": "10", "value": "2.5rem (40px)", "tailwind": "p-10 / m-10 / gap-10", "usage": "Larger spacing" },
+    { "name": "12", "value": "3rem (48px)", "tailwind": "p-12 / m-12 / gap-12", "usage": "XL spacing" },
+    { "name": "16", "value": "4rem (64px)", "tailwind": "p-16 / m-16 / gap-16", "usage": "Section spacing" },
+    { "name": "20", "value": "5rem (80px)", "tailwind": "p-20 / m-20 / gap-20", "usage": "Large section spacing" },
+    { "name": "24", "value": "6rem (96px)", "tailwind": "p-24 / m-24 / gap-24", "usage": "XL section spacing" }
+  ],
+  "spacingScale": "Standard Tailwind 4px-based (0, 4, 8, 12, 16, 24, 32...)",
+  "borderRadius": [
+    { "name": "none", "value": "0", "tailwind": "rounded-none", "usage": "No radius" },
+    { "name": "sm", "value": "0.25rem (4px)", "tailwind": "rounded-sm", "usage": "Small rounded corners" },
+    { "name": "md", "value": "0.375rem (6px)", "tailwind": "rounded-md", "usage": "Standard radius - inputs, buttons" },
+    { "name": "lg", "value": "0.5rem (8px)", "tailwind": "rounded-lg", "usage": "Medium radius - small cards" },
+    { "name": "xl", "value": "0.75rem (12px)", "tailwind": "rounded-xl", "usage": "Large radius - cards, elevated elements (MOST USED)" },
+    { "name": "2xl", "value": "1rem (16px)", "tailwind": "rounded-2xl", "usage": "Extra large radius" },
+    { "name": "3xl", "value": "1.5rem (24px)", "tailwind": "rounded-3xl", "usage": "Very large radius" },
+    { "name": "full", "value": "9999px", "tailwind": "rounded-full", "usage": "Circles, avatars, pills" }
+  ],
+  "commonPatterns": {
+    "card": {
+      "padding": "p-6",
+      "radius": "rounded-xl",
+      "border": "border",
+      "shadow": "shadow-card",
+      "class": "p-6 rounded-xl border shadow-card"
+    },
+    "button": {
+      "padding": "px-4 py-2",
+      "radius": "rounded-md",
+      "height": "h-10"
+    },
+    "input": {
+      "padding": "px-3 py-2",
+      "radius": "rounded-md",
+      "border": "border",
+      "height": "h-9"
+    },
+    "badge": {
+      "padding": "px-3 py-1",
+      "radius": "rounded-full"
+    },
+    "section": {
+      "padding": "px-4 py-16",
+      "maxWidth": "max-w-7xl",
+      "margin": "mx-auto"
+    }
+  }
+}

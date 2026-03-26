@@ -1,0 +1,57 @@
+{
+  "shadows": [
+    {
+      "name": "shadow-card",
+      "value": "0 1px 3px 0 rgb(0 0 0 / 0.04), 0 0 0 1px var(--border)",
+      "usage": "Light elevation for cards, inputs, default elements",
+      "tailwind": "shadow-card",
+      "lightness": "subtle"
+    },
+    {
+      "name": "shadow-elevated",
+      "value": "0 4px 12px -2px hsl(220 65% 12% / 0.06), 0 2px 4px -2px hsl(220 65% 12% / 0.04)",
+      "usage": "Medium elevation for dropdowns, popovers, tooltips",
+      "tailwind": "shadow-elevated",
+      "lightness": "medium"
+    },
+    {
+      "name": "shadow-prominent",
+      "value": "0 12px 32px -4px hsl(220 65% 12% / 0.08), 0 4px 8px -2px hsl(220 65% 12% / 0.04)",
+      "usage": "High elevation for modals, dialogs, important overlays",
+      "tailwind": "shadow-prominent",
+      "lightness": "strong"
+    },
+    {
+      "name": "shadow-sm",
+      "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      "usage": "Minimal shadow for subtle depth",
+      "tailwind": "shadow-sm"
+    },
+    {
+      "name": "shadow-md",
+      "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+      "usage": "Standard shadow for hover states",
+      "tailwind": "shadow-md"
+    },
+    {
+      "name": "shadow-lg",
+      "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.05)",
+      "usage": "Large shadow for emphasis",
+      "tailwind": "shadow-lg"
+    },
+    {
+      "name": "shadow-none",
+      "value": "0 0 transparent",
+      "usage": "No shadow",
+      "tailwind": "shadow-none"
+    }
+  ],
+  "guidelines": {
+    "card": "Use shadow-card for default card elevation. Adds subtle border-like definition",
+    "hover": "Use shadow-md or shadow-elevated on interactive card hover states",
+    "modal": "Use shadow-prominent for modals, dialogs, full-screen overlays",
+    "dropdown": "Use shadow-elevated for dropdown menus, popovers, context menus",
+    "input": "Use shadow-card or shadow-none for form inputs to maintain focus visibility"
+  },
+  "darkModeNote": "All shadows use navy-tinted color (hsl(220 65% 12%)) rather than pure black for brand consistency. Shadows remain consistent in dark mode"
+}

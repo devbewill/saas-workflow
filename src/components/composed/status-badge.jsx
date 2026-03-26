@@ -1,35 +1,47 @@
 import React from 'react';
-import { getStatusColors } from '@/config/status-colors';
 import { cn } from '@/lib/utils';
 
 /**
- * StatusBadge — Badge semantico per stati del workflow e dei documenti.
- * Per gli stati workflow usa la mappa status-colors.js (colori per state base).
- * Per stati documenti (Validato, Da validare, Da caricare) usa classi dedicate.
+ * StatusBadge — Semantic badge per workflow states e document statuses.
+ * Usa HD alert color utilities per consistency con design system.
  */
 
-const DOC_STATUS_STYLES = {
-    'Validato': { bg: 'bg-green-50', text: 'text-green-700' },
-    'Da validare': { bg: 'bg-amber-50', text: 'text-amber-700' },
-    'Da caricare': { bg: 'bg-slate-100', text: 'text-slate-500' },
-    // Wallet
-    'attivo': { bg: 'bg-green-50', text: 'text-green-700' },
-    'in_attesa': { bg: 'bg-amber-50', text: 'text-amber-700' },
-    'da_attivare': { bg: 'bg-slate-100', text: 'text-slate-500' },
-    // Payment
-    'paid': { bg: 'bg-green-50', text: 'text-green-700' },
-    'pending': { bg: 'bg-amber-50', text: 'text-amber-700' },
+const STATUS_STYLES = {
+    // Success states
+    'Validato': { bg: 'bg-alert-success/10', text: 'text-alert-success', border: 'border-alert-success/30' },
+    'attivo': { bg: 'bg-alert-success/10', text: 'text-alert-success', border: 'border-alert-success/30' },
+    'paid': { bg: 'bg-alert-success/10', text: 'text-alert-success', border: 'border-alert-success/30' },
+    'Approvato': { bg: 'bg-alert-success/10', text: 'text-alert-success', border: 'border-alert-success/30' },
+
+    // Warning states
+    'Da validare': { bg: 'bg-alert-warning/10', text: 'text-alert-warning', border: 'border-alert-warning/30' },
+    'in_attesa': { bg: 'bg-alert-warning/10', text: 'text-alert-warning', border: 'border-alert-warning/30' },
+    'pending': { bg: 'bg-alert-warning/10', text: 'text-alert-warning', border: 'border-alert-warning/30' },
+    'In Attesa': { bg: 'bg-alert-warning/10', text: 'text-alert-warning', border: 'border-alert-warning/30' },
+
+    // Error states
+    'Da caricare': { bg: 'bg-destructive/10', text: 'text-destructive', border: 'border-destructive/30' },
+    'da_attivare': { bg: 'bg-destructive/10', text: 'text-destructive', border: 'border-destructive/30' },
+    'Rifiutato': { bg: 'bg-destructive/10', text: 'text-destructive', border: 'border-destructive/30' },
+
+    // Info states
+    'In Corso': { bg: 'bg-alert-info/10', text: 'text-alert-info', border: 'border-alert-info/30' },
+    'Bozza': { bg: 'bg-muted', text: 'text-muted-foreground', border: 'border-border' },
 };
 
 export function StatusBadge({ status, children }) {
-    const docStyle = DOC_STATUS_STYLES[status];
-    const colors = docStyle || getStatusColors(status);
+    const style = STATUS_STYLES[status] || {
+        bg: 'bg-muted',
+        text: 'text-muted-foreground',
+        border: 'border-border'
+    };
 
     return (
         <span className={cn(
-            'inline-flex items-center rounded-sm px-2 py-0.5 text-xs font-semibold',
-            colors.bg,
-            colors.text
+            'inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold border',
+            style.bg,
+            style.text,
+            style.border
         )}>
             {children || status}
         </span>

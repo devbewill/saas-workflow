@@ -1,0 +1,261 @@
+{
+  "colors": [
+    {
+      "name": "brand-gold",
+      "value": "hsl(43 96% 56%)",
+      "hex": "#d4af37",
+      "usage": "HD brand color for CTAs, highlights, interactive elements",
+      "tailwind": "brand-gold",
+      "shadcnRole": "brand",
+      "darkMode": "hsl(43 96% 56%)"
+    },
+    {
+      "name": "brand-gold-light",
+      "value": "hsl(43 96% 72%)",
+      "hex": "#e8d4a8",
+      "usage": "Light gold for hover/disabled states",
+      "tailwind": "brand-gold-light"
+    },
+    {
+      "name": "brand-gold-dark",
+      "value": "hsl(43 96% 42%)",
+      "hex": "#b8921e",
+      "usage": "Dark gold for pressed states, active elements",
+      "tailwind": "brand-gold-dark"
+    },
+    {
+      "name": "brand-navy",
+      "value": "hsl(220 65% 20%)",
+      "hex": "#1f3a52",
+      "usage": "Primary navy for text, headings, brand identity",
+      "tailwind": "brand-navy",
+      "shadcnRole": "brand-secondary"
+    },
+    {
+      "name": "brand-navy-light",
+      "value": "hsl(220 50% 35%)",
+      "hex": "#3d5a7a",
+      "usage": "Light navy for hover states, secondary actions",
+      "tailwind": "brand-navy-light"
+    },
+    {
+      "name": "brand-navy-dark",
+      "value": "hsl(220 70% 12%)",
+      "hex": "#1a2633",
+      "usage": "Very dark navy for footer, dark sections, strong headings",
+      "tailwind": "brand-navy-dark"
+    },
+    {
+      "name": "primary",
+      "value": "hsl(218 57% 27%)",
+      "hex": "#2d3d56",
+      "usage": "Primary action color. Dark navy for buttons, interactive elements",
+      "tailwind": "primary",
+      "shadcnRole": "primary"
+    },
+    {
+      "name": "primary-foreground",
+      "value": "hsl(0 0% 100%)",
+      "hex": "#ffffff",
+      "usage": "Text color on primary backgrounds",
+      "tailwind": "primary-foreground"
+    },
+    {
+      "name": "secondary",
+      "value": "hsl(220 14% 96%)",
+      "hex": "#f3f4f7",
+      "usage": "Light secondary background, alternative fills",
+      "tailwind": "secondary",
+      "shadcnRole": "secondary"
+    },
+    {
+      "name": "secondary-foreground",
+      "value": "hsl(220 65% 20%)",
+      "hex": "#1f3a52",
+      "usage": "Text on secondary backgrounds",
+      "tailwind": "secondary-foreground"
+    },
+    {
+      "name": "foreground",
+      "value": "hsl(220 65% 12%)",
+      "hex": "#141323",
+      "usage": "Primary body text, dark headings. Brand black (never use pure #000)",
+      "tailwind": "foreground",
+      "shadcnRole": "foreground"
+    },
+    {
+      "name": "background",
+      "value": "hsl(0 0% 100%)",
+      "hex": "#ffffff",
+      "usage": "Main page background, card surfaces, text on dark",
+      "tailwind": "background",
+      "shadcnRole": "background"
+    },
+    {
+      "name": "card",
+      "value": "hsl(0 0% 100%)",
+      "hex": "#ffffff",
+      "usage": "Card component background",
+      "tailwind": "card",
+      "shadcnRole": "card"
+    },
+    {
+      "name": "card-foreground",
+      "value": "hsl(220 65% 12%)",
+      "hex": "#141323",
+      "usage": "Text on card backgrounds",
+      "tailwind": "card-foreground"
+    },
+    {
+      "name": "muted",
+      "value": "hsl(220 14% 96%)",
+      "hex": "#f3f4f7",
+      "usage": "Muted backgrounds, alternative button fill, disabled states",
+      "tailwind": "muted",
+      "shadcnRole": "muted"
+    },
+    {
+      "name": "muted-foreground",
+      "value": "hsl(220 10% 46%)",
+      "hex": "#7a7a7f",
+      "usage": "Muted text, captions, labels, secondary information",
+      "tailwind": "muted-foreground",
+      "shadcnRole": "muted-foreground"
+    },
+    {
+      "name": "accent",
+      "value": "hsl(220 14% 96%)",
+      "hex": "#f3f4f7",
+      "usage": "Accent backgrounds, hover states",
+      "tailwind": "accent"
+    },
+    {
+      "name": "accent-foreground",
+      "value": "hsl(220 65% 12%)",
+      "hex": "#141323",
+      "usage": "Text on accent backgrounds",
+      "tailwind": "accent-foreground"
+    },
+    {
+      "name": "destructive",
+      "value": "hsl(0 72% 51%)",
+      "hex": "#fc4c57",
+      "usage": "Error states, alerts, destructive actions",
+      "tailwind": "destructive",
+      "shadcnRole": "destructive"
+    },
+    {
+      "name": "destructive-foreground",
+      "value": "hsl(0 0% 100%)",
+      "hex": "#ffffff",
+      "usage": "Text on destructive backgrounds",
+      "tailwind": "destructive-foreground"
+    },
+    {
+      "name": "border",
+      "value": "hsl(220 13% 91%)",
+      "hex": "#e8e9ed",
+      "usage": "Borders, separators, dividers, input outlines",
+      "tailwind": "border",
+      "shadcnRole": "border"
+    },
+    {
+      "name": "input",
+      "value": "hsl(220 13% 91%)",
+      "hex": "#e8e9ed",
+      "usage": "Input field borders, placeholder backgrounds",
+      "tailwind": "input"
+    },
+    {
+      "name": "ring",
+      "value": "hsl(220 65% 20%)",
+      "hex": "#1f3a52",
+      "usage": "Focus ring color, outline on interactive elements",
+      "tailwind": "ring"
+    },
+    {
+      "name": "popover",
+      "value": "hsl(0 0% 100%)",
+      "hex": "#ffffff",
+      "usage": "Popover, tooltip, dropdown backgrounds",
+      "tailwind": "popover"
+    },
+    {
+      "name": "popover-foreground",
+      "value": "hsl(220 65% 12%)",
+      "hex": "#141323",
+      "usage": "Text in popovers",
+      "tailwind": "popover-foreground"
+    },
+    {
+      "name": "alert-error",
+      "value": "hsl(0 72% 51%)",
+      "hex": "#fc4c57",
+      "usage": "Error state color for alerts, badges, borders",
+      "tailwind": "alert-error"
+    },
+    {
+      "name": "alert-warning",
+      "value": "hsl(43 96% 56%)",
+      "hex": "#d4af37",
+      "usage": "Warning state color (same as brand gold)",
+      "tailwind": "alert-warning"
+    },
+    {
+      "name": "alert-success",
+      "value": "hsl(152 60% 40%)",
+      "hex": "#2d9d7c",
+      "usage": "Success state color for confirmations, checks",
+      "tailwind": "alert-success"
+    },
+    {
+      "name": "alert-info",
+      "value": "hsl(210 70% 50%)",
+      "hex": "#3b82f6",
+      "usage": "Info state color for informational messages",
+      "tailwind": "alert-info"
+    },
+    {
+      "name": "sidebar",
+      "value": "hsl(220 65% 14%)",
+      "hex": "#1f2f45",
+      "usage": "Sidebar background color",
+      "tailwind": "sidebar"
+    },
+    {
+      "name": "sidebar-foreground",
+      "value": "hsl(220 14% 85%)",
+      "hex": "#cad2db",
+      "usage": "Sidebar text color",
+      "tailwind": "sidebar-foreground"
+    },
+    {
+      "name": "sidebar-primary",
+      "value": "hsl(43 96% 56%)",
+      "hex": "#d4af37",
+      "usage": "Sidebar active/primary state (gold)",
+      "tailwind": "sidebar-primary"
+    },
+    {
+      "name": "sidebar-primary-foreground",
+      "value": "hsl(220 65% 12%)",
+      "hex": "#141323",
+      "usage": "Text on sidebar primary",
+      "tailwind": "sidebar-primary-foreground"
+    },
+    {
+      "name": "sidebar-accent",
+      "value": "hsl(220 50% 22%)",
+      "hex": "#2a3e58",
+      "usage": "Sidebar accent/hover state",
+      "tailwind": "sidebar-accent"
+    },
+    {
+      "name": "sidebar-accent-foreground",
+      "value": "hsl(0 0% 100%)",
+      "hex": "#ffffff",
+      "usage": "Text on sidebar accent",
+      "tailwind": "sidebar-accent-foreground"
+    }
+  ]
+}
