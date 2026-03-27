@@ -1,7 +1,7 @@
 /**
  * navigation.js
  * Centralized navigation configuration.
- * Defines sidebar nav items for each app.
+ * Defines sidebar nav items for each app with support for sections and subitems.
  */
 import {
   LayoutDashboard,
@@ -15,42 +15,56 @@ import {
   Trophy,
 } from "lucide-react";
 
-const COMMON_NAV = [
-  { icon: LayoutDashboard, label: "Dashboard", path: "/" },
-  { icon: FileText, label: "Progetti", path: "/projects" },
-  { icon: Wallet, label: "Pagamenti", path: "/payments" },
-  { icon: Settings, label: "Impostazioni", path: "/settings" },
-];
-
 /**
- * Get navigation items for a given app ID.
+ * Get navigation items grouped by sections.
  * @param {string} appId
- * @returns {Array} navigation items
+ * @returns {Array} array of sections with items and optional subitems
  */
 export function getNavItems(appId) {
   switch (appId) {
     case "HD_RISTR":
       return [
-        COMMON_NAV[0], // Dashboard
-        COMMON_NAV[1], // Progetti
-        COMMON_NAV[2], // Pagamenti
-        { icon: Building2, label: "Imprese", path: "/imprese" },
-        { icon: Network, label: "Rete commerciale", path: "/rete-commerciale" },
-        COMMON_NAV[3], // Impostazioni
+        {
+          text: "Principale",
+          items: [
+            { icon: LayoutDashboard, label: "Dashboard", path: "/" },
+            { icon: FileText, label: "Progetti", path: "/projects" },
+            { icon: Wallet, label: "Pagamenti", path: "/payments" },
+            { icon: Building2, label: "Imprese", path: "/imprese" },
+            { icon: Network, label: "Rete commerciale", path: "/rete-commerciale" },
+          ],
+        },
+        {
+          text: "Altro",
+          items: [
+            { icon: Settings, label: "Impostazioni", path: "/settings" },
+          ],
+        },
       ];
     case "HD_IMPRESE":
       return [
         {
-          icon: LayoutDashboard,
-          label: "Dashboard",
-          path: "/imprese/dashboard",
+          text: "Principale",
+          items: [
+            { icon: LayoutDashboard, label: "Dashboard", path: "/imprese/dashboard" },
+            { icon: FileSearch, label: "Servizi HD", path: "/imprese/servizi-hd" },
+            { icon: FileText, label: "Progetti", path: "/imprese/progetti" },
+            { icon: UserPlus, label: "Invita", path: "/imprese/invita" },
+            { icon: Trophy, label: "Gare", path: "/imprese/gare" },
+          ],
         },
-        { icon: FileSearch, label: "Servizi HD", path: "/imprese/servizi-hd" },
-        { icon: FileText, label: "Progetti", path: "/imprese/progetti" },
-        { icon: UserPlus, label: "Invita", path: "/imprese/invita" },
-        { icon: Trophy, label: "Gare", path: "/imprese/gare" },
       ];
     default:
-      return [...COMMON_NAV];
+      return [
+        {
+          text: "Menu",
+          items: [
+            { icon: LayoutDashboard, label: "Dashboard", path: "/" },
+            { icon: FileText, label: "Progetti", path: "/projects" },
+            { icon: Wallet, label: "Pagamenti", path: "/payments" },
+            { icon: Settings, label: "Impostazioni", path: "/settings" },
+          ],
+        },
+      ];
   }
 }
